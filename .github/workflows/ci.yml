@@ -1,0 +1,65 @@
+name: ROS 2 CI & Docker Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  ros2-build-and-test:
+    name: Build, Unit Tests & Smoke Test (ROS 2 Jazzy)
+    runs-on: ubuntu-latest
+    container:
+      image: ros:jazzy
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ROS 2 & Python dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ros-jazzy-robot-state-publisher \
+            python3-pytest \
+            python3-serial
+
+      - name: Build ROS 2 workspace
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select leverforce_interfaces leverforce_ros2
+
+      - name: Run unit tests (pytest)
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          PYTHONPATH=src/leverforce_ros2 python3 -m pytest src/leverforce_ros2/test -v
+
+      - name: Run headless ROS 2 pipeline smoke test
+        shell: bash
+        run: |
+          set -e
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          ros2 launch leverforce_ros2 leverforce_sim.launch.py use_rviz:=false use_gui:=false &
+          LAUNCH_PID=$!
+          sleep 4
+          ros2 node list | grep -q "/haptic_renderer_node"
+          ros2 topic echo /leverforce/actuator_state --once
+          ros2 service call /leverforce/set_haptic_profile leverforce_interfaces/srv/SetHapticProfile "{profile: 'impact', intensity: 1.0}"
+          ros2 service call /leverforce/calibrate std_srvs/srv/Trigger "{}"
+          kill $LAUNCH_PID 2>/dev/null || true
+          wait $LAUNCH_PID 2>/dev/null || true
+
+  docker-build:
+    name: Verify Docker Image Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t leverforce-ros2:ci .

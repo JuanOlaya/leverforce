@@ -1,0 +1,28 @@
+services:
+  # Headless simulation (works on any OS: Windows/WSL2, Linux, macOS)
+  leverforce-sim:
+    build: .
+    image: leverforce-ros2:jazzy
+    container_name: leverforce_sim
+    command: >
+      ros2 launch leverforce_ros2 leverforce_sim.launch.py
+      use_rviz:=false
+      use_gui:=false
+      profile:=resistance
+
+  # Interactive 3D RViz2 visualization (Linux X11 or Windows WSLg)
+  leverforce-rviz:
+    build: .
+    image: leverforce-ros2:jazzy
+    container_name: leverforce_rviz
+    profiles: ["gui"]
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    command: >
+      ros2 launch leverforce_ros2 leverforce_sim.launch.py
+      use_rviz:=true
+      use_gui:=true
+      profile:=resistance

@@ -1,0 +1,8 @@
+# Request to dynamically switch the active haptic rendering profile.
+# Valid profiles:
+#   idle, vibration_unpaved, vibration_bumpy, impact, motion, resistance, weight_distribution
+string profile
+float64 intensity
+---
+bool success
+string message

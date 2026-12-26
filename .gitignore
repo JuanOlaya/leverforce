@@ -1,0 +1,20 @@
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Raw CAD sources (>100 MB .blend / SolidWorks files; lightweight STL meshes live in src/leverforce_ros2/meshes/)
+3d_model/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

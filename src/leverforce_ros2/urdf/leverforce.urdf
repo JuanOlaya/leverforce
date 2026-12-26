@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!--
+  LeverForce 2-DoF Weight-Shifting VR Haptic Controller (MUM 2026)
+  Uses real CAD meshes exported from assembled_LeverForce.blend:
+    - base_link: Two-grip frame (0.30 m span) + HTC Vive Tracker + outer Hitec HSB-9380TH servo
+    - gimbal_pitch_link: Servo bracket + inner Hitec HSB-9380TH servo
+    - lever_arm_link: 0.20 m pivoting lever arm + tip mass clamp (0.242 kg)
+    - Dual-axis gimbal limits: +/-78 deg (+/-1.361357 rad) pitch & roll
+-->
+<robot name="leverforce">
+
+  <material name="handle_gray">
+    <color rgba="0.82 0.84 0.86 1.0"/>
+  </material>
+  <material name="gimbal_dark">
+    <color rgba="0.22 0.25 0.30 1.0"/>
+  </material>
+  <material name="lever_accent">
+    <color rgba="0.90 0.45 0.12 1.0"/>
+  </material>
+
+  <!-- Static two-grip controller frame, HTC Vive Tracker, and outer pitch servo -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leverforce_ros2/meshes/leverforce_base.stl"/>
+      </geometry>
+      <material name="handle_gray"/>
+    </visual>
+    <inertial>
+      <origin xyz="-0.03 0.0 0.10" rpy="0 0 0"/>
+      <mass value="0.601"/>
+      <inertia ixx="0.005" ixy="0.0" ixz="0.0" iyy="0.002" iyz="0.0" izz="0.005"/>
+    </inertial>
+  </link>
+
+  <!-- Intermediate gimbal link (servo bracket + inner roll servo) -->
+  <link name="gimbal_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leverforce_ros2/meshes/leverforce_gimbal.stl"/>
+      </geometry>
+      <material name="gimbal_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <mass value="0.060"/>
+      <inertia ixx="2e-5" ixy="0" ixz="0" iyy="2e-5" iyz="0" izz="2e-5"/>
+    </inertial>
+  </link>
+
+  <!-- Pitch joint (forward/backward tilt, +/-78 deg around Y) -->
+  <joint name="lever_pitch_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="gimbal_pitch_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.361357" upper="1.361357" effort="3.8" velocity="7.0"/>
+  </joint>
+
+  <!-- Pivoting lever arm + shifting tip mass clamp (0.242 kg) -->
+  <link name="lever_arm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leverforce_ros2/meshes/leverforce_lever.stl"/>
+      </geometry>
+      <material name="lever_accent"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -0.16" rpy="0 0 0"/>
+      <mass value="0.242"/>
+      <inertia ixx="1.5e-4" ixy="0" ixz="0" iyy="1.5e-4" iyz="0" izz="8e-5"/>
+    </inertial>
+  </link>
+
+  <!-- Roll joint (left/right tilt, +/-78 deg around X) -->
+  <joint name="lever_roll_joint" type="revolute">
+    <parent link="gimbal_pitch_link"/>
+    <child link="lever_arm_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.361357" upper="1.361357" effort="3.8" velocity="7.0"/>
+  </joint>
+
+  <!-- Tip mass reference frame for TF inspection -->
+  <link name="tip_mass_link"/>
+  <joint name="tip_mass_joint" type="fixed">
+    <parent link="lever_arm_link"/>
+    <child link="tip_mass_link"/>
+    <origin xyz="0 0 -0.18" rpy="0 0 0"/>
+  </joint>
+
+</robot>
