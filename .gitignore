@@ -13,6 +13,10 @@ __pycache__/
 # Raw CAD sources (>100 MB .blend / SolidWorks files; lightweight STL meshes live in src/leverforce_ros2/meshes/)
 3d_model/
 
+# GitBuilding generated artifacts
+docs/_site/
+docs/_pdf/
+
 # OS / Editors
 .DS_Store
 Thumbs.db

@@ -1,6 +1,7 @@
 # LeverForce — ROS 2 & Docker Haptic Control Stack
 
 [![ROS 2 CI & Docker](https://github.com/JuanOlaya/leverforce/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanOlaya/leverforce/actions/workflows/ci.yml)
+[![GitBuilding Docs](https://img.shields.io/badge/Docs-GitBuilding%20%2B%20BOM-E6731F)](https://juanolaya.github.io/leverforce/)
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)](https://docs.ros.org/en/jazzy/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](Dockerfile)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-green.svg)](LICENSE)

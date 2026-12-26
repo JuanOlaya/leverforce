@@ -1,0 +1,50 @@
+Title: LeverForce
+Authors:
+  - Juan F. Olaya-Figueroa
+  - Alexander Kalus
+  - Ferdinand Streicher
+  - Katrin Wolf
+Affiliation: Berlin University of Applied Sciences and Technology (BHT) & Konstruktiv GmbH
+License: CC-BY-4.0
+LandingPage: index.md
+PrimaryColor: "#E6731F"
+SecondaryColor: "#282D37"
+
+ExternalDirs:
+  firmware: ../firmware
+  meshes: ../src/leverforce_ros2/meshes
+  paper: ../paper
+
+CustomCategories:
+  Electronics:
+    Reuse: false
+    DisplayName: Electronics & Actuators
+  PrintedPart:
+    Reuse: false
+    DisplayName: 3D Printed Parts
+  Fastener:
+    Reuse: false
+    DisplayName: Fasteners & Mechanical Parts
+  Material:
+    Reuse: false
+    DisplayName: Weights & Materials
+
+Navigation:
+  - Title: "Overview & Paper"
+    Link: index.html
+  - Title: "Bill of Materials"
+    Link: index_BOM.html
+  - Title: "3D Printing & Assembly"
+    Link: assembly.md
+  - Title: "Electronics & Firmware"
+    Link: electronics.md
+  - Title: "ROS 2, RViz2 & Docker"
+    Link: ros2-docker.md
+  - Title: "Technical Characterization"
+    Link: characterization.md
+
+ExtraPagesForPDF:
+  - assembly.md
+  - electronics.md
+  - ros2-docker.md
+  - characterization.md
